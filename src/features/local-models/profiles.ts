@@ -7,12 +7,7 @@
 export const GIB = 1024 ** 3;
 
 export type SizeProfileId =
-  | "ultralight"
-  | "light"
-  | "mid"
-  | "advanced"
-  | "extended"
-  | "oversize";
+  "ultralight" | "light" | "mid" | "advanced" | "extended" | "oversize";
 
 export type SizeProfile = {
   id: SizeProfileId;

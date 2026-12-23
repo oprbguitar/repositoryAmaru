@@ -5,11 +5,7 @@
 // card text and is labelled as automatic.
 
 export type CardSectionKey =
-  | "overview"
-  | "intended"
-  | "training"
-  | "evaluation"
-  | "outOfScope";
+  "overview" | "intended" | "training" | "evaluation" | "outOfScope";
 
 export type CardSection = {
   key: CardSectionKey;

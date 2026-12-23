@@ -31,19 +31,10 @@ export type PlatformId =
   | "perplexity";
 
 export type Modality =
-  | "texto"
-  | "voz"
-  | "vision"
-  | "embeddings"
-  | "imagen"
-  | "video";
+  "texto" | "voz" | "vision" | "embeddings" | "imagen" | "video";
 
 export type Category =
-  | "hyperscaler"
-  | "directo"
-  | "especialista"
-  | "agregador"
-  | "borde";
+  "hyperscaler" | "directo" | "especialista" | "agregador" | "borde";
 
 export type Platform = {
   id: PlatformId;

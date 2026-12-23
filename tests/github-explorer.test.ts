@@ -15,6 +15,7 @@ import {
   galleryImages,
   sanitizeReadmeHtml,
 } from "../src/features/github/sanitize";
+import { githubRouter } from "../worker/routes/github";
 
 const ctx = { owner: "o", repo: "r", ref: "main", baseDir: "docs" };
 
@@ -200,5 +201,13 @@ describe("README sanitizer", () => {
       ctx,
     );
     expect(galleryImages(images)).toHaveLength(1);
+  });
+});
+
+describe("github router boundaries", () => {
+  it("leaves /api/github/rankings to the module router", async () => {
+    const url = new URL("https://amaru.test/api/github/rankings?view=stars");
+    const response = await githubRouter(new Request(url), {} as never, url);
+    expect(response).toBeNull();
   });
 });

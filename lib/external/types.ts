@@ -1,9 +1,5 @@
 export type VerificationStatus =
-  | "verified"
-  | "confirmed"
-  | "provisional"
-  | "inferred"
-  | "unverified";
+  "verified" | "confirmed" | "provisional" | "inferred" | "unverified";
 
 export type ConfidenceLevel = "high" | "medium" | "low";
 

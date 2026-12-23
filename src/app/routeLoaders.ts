@@ -73,7 +73,8 @@ export function preloadRoute(path: string) {
 
 /**
  * Warms every listed section one after another while the browser is idle.
- * Heavy chunks (the map) go last; slow or data-saver connections skip it.
+ * The map goes last and its MapLibre engine is never warmed here: it downloads
+ * only when a map is drawn. Slow or data-saver connections skip everything.
  */
 export function preloadInIdle(paths: ReadonlyArray<string>) {
   const connection = (

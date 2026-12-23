@@ -45,8 +45,7 @@ export type ShutdownRequest = {
 };
 
 export type ShutdownDecision =
-  | { allowed: true }
-  | { allowed: false; status: 403 | 405; reason: string };
+  { allowed: true } | { allowed: false; status: 403 | 405; reason: string };
 
 /**
  * A shutdown is honoured only when every condition holds:

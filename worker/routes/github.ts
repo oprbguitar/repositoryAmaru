@@ -335,6 +335,8 @@ async function checkPreview(rawUrl: string): Promise<PreviewCheck> {
 
 export const githubRouter: ExtraRouter = async (request, env, url) => {
   if (!url.pathname.startsWith("/api/github/")) return null;
+  // Served by the module router; answering here would shadow it with a 404.
+  if (url.pathname === "/api/github/rankings") return null;
   if (request.method !== "GET")
     return Response.json(
       envelope(null, {}, [

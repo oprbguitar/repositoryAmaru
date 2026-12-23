@@ -7,13 +7,7 @@
 export const TIMELINE_VERIFIED_AT = "2026-11-09";
 
 export type BranchId =
-  | "arch"
-  | "training"
-  | "scale"
-  | "multimodal"
-  | "agents"
-  | "open"
-  | "policy";
+  "arch" | "training" | "scale" | "multimodal" | "agents" | "open" | "policy";
 
 export type EraId =
   | "fundamentos"

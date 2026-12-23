@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.4/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "files": {
     "includes": [
       "**",
@@ -14,7 +14,8 @@
       "!developer-lab-test-output",
       "!docs/ui-redesign",
       "!docs/architecture-map.html",
-      "!design"
+      "!design",
+      "!**/*.md"
     ]
   },
   "formatter": {
@@ -38,6 +39,11 @@
     "formatter": {
       "quoteStyle": "double",
       "semicolons": "always"
+    }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
     }
   }
 }

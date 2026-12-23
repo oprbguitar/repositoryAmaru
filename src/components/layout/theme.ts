@@ -18,11 +18,7 @@ export const APP_THEMES = [
 
 export type AppTheme = (typeof APP_THEMES)[number];
 export type ThemeBase =
-  | "pastel"
-  | "dark"
-  | "light"
-  | "contrast-light"
-  | "contrast-dark";
+  "pastel" | "dark" | "light" | "contrast-light" | "contrast-dark";
 
 const THEME_BASE: Record<AppTheme, ThemeBase> = {
   playful: "pastel",

@@ -5,9 +5,7 @@ import type {
 } from "./registry";
 
 export type CredentialStorage =
-  | "environment"
-  | "local_encrypted"
-  | "temporary_encrypted";
+  "environment" | "local_encrypted" | "temporary_encrypted";
 
 export type CredentialMetadata = {
   providerId: string;

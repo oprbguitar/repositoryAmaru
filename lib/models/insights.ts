@@ -139,11 +139,7 @@ export function sumCounts(counts: Record<OriginBucket, number>): number {
 // ---------------------------------------------------------------------------
 
 export type TechFeatureId =
-  | "moe"
-  | "long-context"
-  | "multimodal"
-  | "reasoning"
-  | "local-format";
+  "moe" | "long-context" | "multimodal" | "reasoning" | "local-format";
 
 export type TechFeature = {
   id: TechFeatureId;

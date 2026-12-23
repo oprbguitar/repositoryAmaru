@@ -35,11 +35,7 @@ import { formatDate, formatNumber, missing } from "./format";
 import { ResourceAvatar } from "./ResourceAvatar";
 
 type CatalogView =
-  | "projects"
-  | "spaces"
-  | "hf-models"
-  | "open-models"
-  | "datasets";
+  "projects" | "spaces" | "hf-models" | "open-models" | "datasets";
 
 type CatalogMetric = {
   label: string;

@@ -1,4 +1,5 @@
-@import "tailwindcss";
+/* Scan only the app: docs, tests and design mockups must not emit utilities. */
+@import "tailwindcss" source("../../");
 
 /* ===========================================================================
    AMARU design tokens

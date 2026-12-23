@@ -9,12 +9,7 @@ import { DEFAULT_QUANTIZATION, estimateWeightBytes } from "./memory";
 import { lookupOrg, type OrgInfo, type OrgKind } from "./organizations";
 
 export type HubFormat =
-  | "safetensors"
-  | "gguf"
-  | "onnx"
-  | "mlx"
-  | "pytorch"
-  | "openvino";
+  "safetensors" | "gguf" | "onnx" | "mlx" | "pytorch" | "openvino";
 
 export const HUB_FORMAT_LABELS: Record<HubFormat, string> = {
   safetensors: "Safetensors",
@@ -29,10 +24,7 @@ export const HUB_FORMAT_LABELS: Record<HubFormat, string> = {
 export const LOCAL_FORMATS: HubFormat[] = ["gguf", "mlx", "onnx"];
 
 export type LicenseClass =
-  | "permissive"
-  | "conditional"
-  | "non-commercial"
-  | "unknown";
+  "permissive" | "conditional" | "non-commercial" | "unknown";
 
 export type Distribution = "open" | "restricted" | "derived" | "api";
 

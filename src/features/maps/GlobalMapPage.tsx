@@ -1,13 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import { Globe2 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import type { ApiResponse } from "../../../types/api";
 import { SyncActionButton } from "../../components/common/SyncActionButton";
 import { CollapsibleLayout } from "../../components/layout/CollapsibleLayout";
 import { getGlobalMap, synchronize } from "../observatory/api";
 import { formatDate } from "../observatory/format";
 import { CountryPanel } from "./CountryPanel";
-import { LlmMapCanvas, modeColors } from "./LlmMapCanvas";
 import { LlmPanel } from "./LlmPanel";
 import {
   type LlmOriginsResponse,
@@ -15,9 +14,27 @@ import {
   TRAIT_LABELS,
   type TraitKey,
 } from "./llmModel";
-import { MapCanvas, type MapLayerVisibility } from "./MapCanvas";
+import type { MapLayerVisibility } from "./MapCanvas";
+import { modeColors } from "./mapColors";
 import "./maps.css";
 import { AdminNote, AUTO_UPDATE_NOTE } from "../admin/AdminNote";
+
+// MapLibre is by far the heaviest dependency (~275 kB gzip). Keeping it behind
+// these two imports lets the page chunk preload in idle time without it.
+const LlmMapCanvas = lazy(() =>
+  import("./LlmMapCanvas").then((module) => ({ default: module.LlmMapCanvas })),
+);
+const MapCanvas = lazy(() =>
+  import("./MapCanvas").then((module) => ({ default: module.MapCanvas })),
+);
+
+function MapLoading() {
+  return (
+    <div className="honest-empty" role="status">
+      <h2>Cargando mapa…</h2>
+    </div>
+  );
+}
 
 const MODES: Array<{ id: MapMode; label: string; purpose: string }> = [
   {
@@ -198,47 +215,51 @@ export function GlobalMapPage() {
         ))}
       </nav>
       <div className="lm-stage">
-        {mode === "institutions" ? (
-          (instData?.geojson.features.length ?? 0) > 0 ? (
-            <MapCanvas
-              geojson={instData?.geojson ?? null}
-              visibility={visibility}
-              focus={focus}
-              onCountrySelect={setSelectedCountry}
+        <Suspense fallback={<MapLoading />}>
+          {mode === "institutions" ? (
+            (instData?.geojson.features.length ?? 0) > 0 ? (
+              <MapCanvas
+                geojson={instData?.geojson ?? null}
+                visibility={visibility}
+                focus={focus}
+                onCountrySelect={setSelectedCountry}
+              />
+            ) : (
+              <div className="honest-empty">
+                <h2>
+                  {institutions.isLoading
+                    ? "Consultando instituciones…"
+                    : "Sin datos geográficos indexados"}
+                </h2>
+                <p>
+                  <AdminNote fallback={AUTO_UPDATE_NOTE}>
+                    Ejecuta «Sincronizar mapa» para indexar instituciones
+                    (OpenAlex). No se muestran puntos inventados.
+                  </AdminNote>
+                </p>
+              </div>
+            )
+          ) : llmData?.orgs.length ? (
+            <LlmMapCanvas
+              orgs={llmData.orgs}
+              mode={mode}
+              selectedId={selectedOrg}
+              onSelect={setSelectedOrg}
             />
           ) : (
             <div className="honest-empty">
               <h2>
-                {institutions.isLoading
-                  ? "Consultando instituciones…"
-                  : "Sin datos geográficos indexados"}
+                {llm.isLoading
+                  ? "Consultando modelos…"
+                  : "Sin modelos indexados"}
               </h2>
               <p>
-                <AdminNote fallback={AUTO_UPDATE_NOTE}>
-                  Ejecuta «Sincronizar mapa» para indexar instituciones
-                  (OpenAlex). No se muestran puntos inventados.
-                </AdminNote>
+                Sincroniza OpenRouter y Hugging Face para derivar los orígenes.
+                No se atribuye ningún modelo a un país sin fuente.
               </p>
             </div>
-          )
-        ) : llmData?.orgs.length ? (
-          <LlmMapCanvas
-            orgs={llmData.orgs}
-            mode={mode}
-            selectedId={selectedOrg}
-            onSelect={setSelectedOrg}
-          />
-        ) : (
-          <div className="honest-empty">
-            <h2>
-              {llm.isLoading ? "Consultando modelos…" : "Sin modelos indexados"}
-            </h2>
-            <p>
-              Sincroniza OpenRouter y Hugging Face para derivar los orígenes. No
-              se atribuye ningún modelo a un país sin fuente.
-            </p>
-          </div>
-        )}
+          )}
+        </Suspense>
         {mode === "institutions" ? (
           <div className="lm-legend">
             <h2>Qué muestra esta capa</h2>

@@ -1155,3 +1155,21 @@ html:not([data-theme^="contrast"]) .panel {
     animation: none;
   }
 }
+
+/* Between the mobile sheet and the two-column layout the context panel stacks
+   under the module. The shell is fixed, so both rows are bounded and scroll on
+   their own; with automatic rows a tall panel squeezed the module to 24px. */
+@media (min-width: 901px) and (max-width: 1024px) {
+  .module-layout.observatory-layout {
+    grid-template-rows: minmax(0, 2fr) minmax(0, 1fr);
+  }
+  .module-layout.observatory-layout.context-collapsed {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .module-layout.observatory-layout > .context-slot,
+  .module-layout.observatory-layout > .context-panel {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}

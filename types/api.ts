@@ -22,10 +22,7 @@ export type ApiResponse<T> = {
 };
 
 export type IngestionStatus =
-  | "processed"
-  | "warning"
-  | "rejected"
-  | "unsupported";
+  "processed" | "warning" | "rejected" | "unsupported";
 
 export type LocalDocument = {
   id: string;

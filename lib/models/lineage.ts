@@ -7,11 +7,7 @@ import type { HubModel } from "./hub";
 import { lookupOrg, type OrgInfo } from "./organizations";
 
 export type LineageKind =
-  | "official"
-  | "repack"
-  | "adapted"
-  | "uncensored"
-  | "community";
+  "official" | "repack" | "adapted" | "uncensored" | "community";
 
 /** Tags / name fragments publishers use when they remove safety tuning. */
 export const UNCENSORED_SIGNALS = [
